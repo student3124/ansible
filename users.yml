@@ -1,0 +1,11 @@
+#playbook file
+#The following example contains one play with a single tasks:
+---
+- name: single playbook with one task
+  hosts: all   # -> play scope -> host pattern
+  tasks:
+     - name: ensuring that user newbie exists #-> task scope
+       ansible.builtin.user:   #-> module
+            name: newbie
+            uid: 2000
+            state: present   #-> module parameter , attributes

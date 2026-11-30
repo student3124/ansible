@@ -1,0 +1,22 @@
+#list all managed hosts in the inventory.
+- ansible-navigator inventory -i inventory --list
+# No ungrouped managed hosts exist in this inventory file
+- ansible-navigator inventory -i inventory --graph ungrouped
+#show all managed hosts in the development group by using the --graph option
+- ansible-navigator inventory -i inventory --graph development
+# show all managed hosts in the testing group by using --graph option
+- ansible-navigator iventory -i inventory --graph testing
+
+
+#playbook file
+#The following example contains one play with a single tasks:
+#vim user.yml
+---
+- name: single playbook with one task
+  hosts: all    # -> play scope -> host pattern
+  tasks: 
+     - name: ensuring that user newbie exists #-> task scope 
+       ansible.builtin.user:   #-> module
+            name: newbie
+            uid: 2000
+            state: present   #-> module parameter , attributes
