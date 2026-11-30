@@ -1,0 +1,21 @@
+---
+- name: install multiple packages
+  hosts: ['node1,node2'] 
+  become: true
+  gather_facts: true
+  ignore_errors: yes
+  tasks:
+     - name: install httpd package
+       dnf: 
+         name: httpd
+         state: present
+
+     - name: install samba packages
+       dnf: 
+         name: samba
+         state: present
+
+     - name: install nfs-utils package
+       dnf: 
+         name: nfs-utils
+         state: present
