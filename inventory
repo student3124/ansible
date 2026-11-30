@@ -1,3 +1,8 @@
+#defined ungrouped hosts
+192.168.1.20
+192.168.1.21
+abc.example.com
+
 [node1]
 192.168.1.69
 
@@ -7,11 +12,6 @@
 [allnodes:children]
 node1
 node2
-
-#defined ungrouped hosts
-192.168.1.11
-192.168.1.12
-abc.example.com
 
 [webserver]
 web1.example.com

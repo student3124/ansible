@@ -38,3 +38,9 @@
 2026-11-27T08:17:57.786528+00:00 WARNING 'ansible_navigator.image_manager.puller._log_message' stderr: Error: registry.redhat.io/ansible-automation-platform-26/ee-supported-rhel9:latest: image not known
 
 2026-11-27T08:18:00.650051+00:00 ERROR 'ansible_navigator.image_manager.puller._log_message' Execution environment pull failed
+2026-11-30T07:59:06.097943+00:00 WARNING 'ansible_navigator.image_manager.puller._log_message' Image inspection failed, image assumed to be corrupted or missing
+2026-11-30T07:59:06.098543+00:00 WARNING 'ansible_navigator.image_manager.puller._log_message' stdout: []
+
+2026-11-30T07:59:06.098667+00:00 WARNING 'ansible_navigator.image_manager.puller._log_message' stderr: Error: registry.redhat.io/ansible-automation-platform-26/ee-supported-rhel9:latest: image not known
+
+2026-11-30T07:59:09.047118+00:00 ERROR 'ansible_navigator.image_manager.puller._log_message' Execution environment pull failed

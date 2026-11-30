@@ -1,0 +1,20 @@
+---
+- name: create user and group account
+  hosts: all
+  tasks: 
+     - name: create group 
+       group:
+           name: testing
+           state: present
+
+     - name: Ensuring that user operator1 exists
+       ansible.builtin.user:
+           name: operator1
+           uid: 5000
+           comment: "operator user"
+           home: /itsec
+           create_home: yes
+           shell: /sbin/nologin
+           group: testing
+           password: "{{ 'redhat' | password_hash('sha512') }}" 
+           state: present

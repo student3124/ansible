@@ -2,7 +2,8 @@
 #The following example contains one play with a single tasks:
 ---
 - name: single playbook with one task
-  hosts: all   # -> play scope -> host pattern
+  hosts: node1   # -> play scope -> host pattern
+  become: true
   tasks:
      - name: ensuring that user newbie exists #-> task scope
        ansible.builtin.user:   #-> module
