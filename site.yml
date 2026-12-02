@@ -1,0 +1,40 @@
+---
+- name: install and start Apache HTTPD
+  hosts: ['node1,node2']
+  become: true
+  ignore_errors: yes
+  tasks:
+     - name: Ensure httpd package is installed
+       ansible.builtin.dnf: 
+            name: httpd
+            state: latest
+     - name: ensure httpd is started and enabled
+       ansible.builtin.systemd_service:
+            name: httpd
+            state: started
+            enabled: true
+     - name: create apache document directory
+       file: 
+            path: /var/www/html
+            state: directory
+     - name: correct index.html is present
+       copy:
+            src: /home/student/git-repos/ansible/files
+            dest: /var/www/html/index.html
+            mode: '0644'
+     - name: firewall permits access to httpd service
+       firewalld:
+            service: http
+            permanent: true
+            immediate: yes
+            state: enabled
+     - name: firewall permits access to httpd port
+       firewalld:
+            port: 80/tcp
+            permanent: true
+            immediate: yes
+            state: enabled
+     - name: restart the httpd service
+       service: 
+            name: httpd
+            state: restarted

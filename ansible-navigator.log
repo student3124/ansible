@@ -311,3 +311,4 @@
 2026-11-30T09:49:17.657415+00:00 ERROR 'ansible_navigator.main' argument {subcommand} --help: invalid choice: 'packages.yml' (choose from builder, collections, config, doc, exec, images, inventory, lint, replay, run, settings, welcome)
 2026-11-30T09:49:17.657877+00:00 INFO 'ansible_navigator.main' Configuration failed, using default log file location. (/home/student/git-repos/ansible/ansible-navigator.log) Log level set to debug
 2026-11-30T09:49:17.658360+00:00 INFO 'ansible_navigator.main' Review the hints and log file to see what went wrong.
+2026-11-30T13:30:43.412040+00:00 WARNING 'ansible_navigator.actions.run_playbook.run_stdout' Keyboard interrupt received, requesting runner cancellation

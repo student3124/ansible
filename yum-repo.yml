@@ -1,0 +1,34 @@
+---
+- name: configure yum or dnf repository
+  hosts: allnodes
+  become: true
+  tasks: 
+
+     - name: AppStream
+       yum_repository:
+            file: new
+            name: app
+            description: "AppStream"
+            baseurl: file:///media/AppStream
+            gpgcheck: 0
+            enabled: 1
+
+     - name: BaseOS
+       yum_repository:
+            file: new
+            name: base
+            description: "BaseOS"
+            baseurl: file:///media/BaseOS
+            gpgcheck: 0
+            enabled: 1
+
+     - name: permanent mount 
+       lineinfile: 
+            path: /etc/fstab 
+            line: "/dev/sr0 /media iso9660 defaults 0 0"
+            state: present
+
+     - name: mount 
+       command: "mount /dev/sr0 /media"     
+          
+

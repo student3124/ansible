@@ -1,0 +1,33 @@
+---
+- name: start and enabled services
+  hosts: 
+    - node1
+      #    - node2
+  ignore_errors: yes
+  become: true
+  tasks:
+     - name: web server is start and enabled
+       ansible.builtin.systemd_service:
+            name: httpd
+            state: started
+            enabled: true
+
+     - name: NTP server is start and enabled
+       ansible.builtin.systemd_service:
+             name: chronyd
+             state: started
+             enabled: true
+
+     - name: samba server is start and enabled
+       ansible.builtin.systemd_service:
+             name: smb
+             state: started
+             enabled: true
+
+     - name: nfs server is start and enabled
+       ansible.builtin.systemd_service:
+             name: nfs-server.service
+             state: started
+             enabled: true
+
+             
