@@ -1,0 +1,12 @@
+---
+- name: display free memory
+  hosts: node1
+  become: true
+  tasks: 
+      - name: print free memory
+        ansible.builtin.debug:
+             msg: "Free memory for this system is {{ ansible_facts['memfree_mb'] }}" 
+      - name: disply the output variable
+        ansible.builtin.debug:
+             var: output
+             verbosity: 0
