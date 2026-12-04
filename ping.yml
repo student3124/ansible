@@ -1,0 +1,12 @@
+---
+- name: connectivity test
+  hosts: allnodes
+  become: true
+  tasks:
+     - name: ping demohost
+       ansible.builtin.ping:
+       register: ping_result
+
+     - name: display ping result
+       ansible.builtin.debug:
+          var: ping_result
