@@ -1,0 +1,11 @@
+---
+- name: installing multi packages
+  hosts: node1
+  become: true
+  tasks: 
+     - name: install packages
+       dnf: 
+         name: 
+            - samba
+            - vsftpd
+            - nfs-utils
