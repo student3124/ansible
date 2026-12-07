@@ -1,0 +1,12 @@
+---
+- name: create user using variables
+  hosts: node1
+  become: true
+  vars:
+    local_user: joe
+  tasks: 
+     - name: create user 
+       ansible.builtin.user:
+           name: "{{ local_user }}"
+           state: present
+

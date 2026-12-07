@@ -1,0 +1,17 @@
+---
+- name: verify multiple users
+  hosts: node1
+  become: true
+  tasks:
+     - name: check users
+       ansible.builtin.command:
+           cmd: "id {{ item }}"
+       loop: 
+         - alice
+         - bob
+         - test
+       register: user_check
+       changed_when: false
+     - name: display verification status
+       ansible.builtin.debug:
+           var: user_check

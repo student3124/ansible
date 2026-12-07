@@ -1,0 +1,28 @@
+---
+- name: create users using variables
+  hosts: node1
+  become: true
+  vars:
+   local_users:
+     - name: alice
+       uid: 1010
+     - name: bob
+       uid: 1011
+     - name: test
+       uid: 1012
+  tasks:
+       - name: creating user alice
+         ansible.builtin.user:
+             name: "{{ local_users[0]['name'] }}"
+             uid: "{{ local_users[0]['uid'] }}"
+             state: present
+       - name: create user bob
+         ansible.builtin.user:
+              name: "{{ local_users[1]['name'] }}"
+              uid: "{{ local_users[1]['uid'] }}"
+              state: present
+       - name: creating user test
+         ansible.builtin.user:
+              name: "{{ local_users[2]['name'] }}"
+              uid: "{{ local_users[2]['uid'] }}"
+              state: present

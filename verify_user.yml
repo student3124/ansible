@@ -1,0 +1,12 @@
+---
+- name: verify single user 
+  hosts: node1
+  become: true
+  tasks:
+     - name: verify alice user
+       ansible.builtin.command: 
+           cmd: id alice
+       register: alice_result
+     - name: disply alice information
+       ansible.builtin.debug:
+            var: alice_result
