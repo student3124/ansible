@@ -1,0 +1,68 @@
+---
+- name: configure samba server
+  hosts: node1
+  become: true
+  tasks:
+     - name: install samba and firewall packages
+       ansible.builtin.dnf:
+            name: 
+              - samba
+              - policycoreutils-python-utils
+            state: present
+     - name: start and enable smb service
+       ansible.builtin.systemd_service:
+            name: smb
+            state: started
+            enabled: true
+     - name: create shared directory
+       ansible.builtin.file:
+            path: /srv/samba/share
+            state: directory
+            owner: samba
+            group: samba
+            mode: '0755'
+            recurse: true
+     - name: create files
+       ansible.builtin.copy:
+            content: "This is my first file"
+            dest: /srv/samba/share/first.txt
+            mode: '0644'
+     - name: set samba selinux context
+       ansible.builtin.command:
+            cmd: semanage fcontext -a -t samba_share_t '/srv/samba/share(/.*)?'
+     - name: apply selinux context
+       ansible.builtin.command:
+            cmd: restorecon -RvF /srv/samba/share
+     - name: create user 
+       ansible.builtin.user:
+            name: samba
+            state: present
+     - name: set samba credecial passwd 
+       ansible.builtin.shell:
+            cmd: "echo -e 'redhat\nredhat' | smbpasswd -s -a samba"
+     - name: copy samba configuration
+       ansible.builtin.template:
+            src: samba.conf.j2
+            dest: /etc/samba/smb.conf
+            mode: '0644'
+       notify: restart samba
+     - name: allow in firewall
+       ansible.posix.firewalld: 
+            service: samba
+            permanent: true
+            immediate: true
+            state: enabled
+     - name: allow port in firewall 
+       ansible.posix.firewalld:
+            port: 445/tcp
+            permanent: true
+            immediate: true
+            state: enabled    
+  handlers:
+     - name: restart samba
+       ansible.builtin.service:
+            name: smb
+            state: restarted
+
+       
+

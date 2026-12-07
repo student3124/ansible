@@ -1,0 +1,17 @@
+#[global]
+#workgroup=WORKGROUP
+#security=user
+#map to guest=bad user
+#guest account=nobody
+
+[share]
+path=/srv/samba/share
+browseable=yes
+writable=yes
+valid users=samba
+public=no
+hosts allow=192.168.1.0/24
+hosts deny=192.168.1.100
+#guest ok=yes
+#read only=no
+
