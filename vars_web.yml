@@ -1,0 +1,16 @@
+---
+- name: installs a packages and prints the result
+  hosts: node1
+  become: true
+  vars:
+     web_package: httpd
+  tasks:
+     - name: install the package 
+       ansible.builtin.dnf:
+            name: "{{ web_package }}"
+            state: installed
+       register: install_result
+
+     - name: print the output
+       ansible.builtin.debug:
+            var: install_result

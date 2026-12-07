@@ -1,0 +1,44 @@
+---
+- name: deploy and start cockpit service
+  hosts: node1
+  become: true
+  vars: 
+     server_pkg: cockpit
+     firewall_pkg: firewalld
+     server_svc: cockpit.socket
+     firewall_svc: firewalld
+     firewall_rule: cockpit
+     firewall_port: 9090/tcp
+  tasks: 
+     - name: required packages are installed
+       ansible.builtin.dnf:
+            name: 
+               - "{{ server_pkg }}"
+               - "{{ firewall_pkg }}"
+            state: present
+     - name: start and enable services
+       ansible.builtin.systemd_service:
+            name: "{{ server_svc }}"
+            state: started
+            enabled: true
+     - name: start and enabled firewalld
+       ansible.builtin.systemd_service:
+            name: "{{ firewall_svc }}"
+            state: started
+            enabled: true
+     - name: allow the firewall service 
+       ansible.posix.firewalld:
+            service: "{{ firewall_rule }}"
+            permanent: true
+            immediate: true
+            state: enabled
+     - name: allow the firewall port
+       ansible.posix.firewalld:
+            port: "{{ firewall_port }}"
+            permanent: true
+            immediate: true
+            state: enabled
+
+
+
+

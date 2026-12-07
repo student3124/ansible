@@ -1,0 +1,6 @@
+---
+users:
+   - name: alice
+     uid: 8888
+   - name: bob
+     uid: 9999
