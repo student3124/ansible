@@ -1,0 +1,15 @@
+---
+- name: using ansible facts
+  hosts: node1
+  become: true
+  tasks: 
+     - name: hostname facts
+       ansible.builtin.debug:
+         msg:
+           - "hostname: {{ ansible_facts['hostname'] }}"
+           - "fqdn: {{ ansible_facts['fqdn'] }}"
+           - "ip address: {{ ansible_facts['default_ipv4']['address'] }}" 
+           - "interface: {{ ansible_facts['interfaces'] }}"
+           - "disk_part: {{ ansible_facts['devices']['nvme0n1']['partitions']['nvme0n1p1']['size'] }}"
+           - "dns_server: {{ ansible_facts['dns']['nameservers'] }}"
+           - "kernel: {{ ansible_facts['kernel'] }}"

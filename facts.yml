@@ -1,0 +1,9 @@
+---
+- name: fact dump
+  hosts: node1
+  become: true
+  tasks: 
+     - name: print all facts
+       ansible.builtin.debug:
+            var: ansible_facts
+
