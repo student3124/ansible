@@ -1,0 +1,13 @@
+---
+- name: this play does not automatically gather any facts
+  hosts: node1
+  gather_facts: false
+  tasks:
+     - name: manually gather facts
+       ansible.builtin.setup:
+            gather_subset:
+               - "hardware"
+     - name: display gathered facts
+       ansible.builtin.debug:
+             var: ansible_facts
+
