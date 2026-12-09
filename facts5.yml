@@ -1,0 +1,14 @@
+---
+- name: gather facts
+  hosts: node1
+  gather_facts: yes
+  become: true
+  tasks:
+     - name: gather fcts
+       ansible.builtin.setup:
+
+
+     - name: display facts
+       ansible.builtin.debug: 
+             var: ansible_facts
+          
