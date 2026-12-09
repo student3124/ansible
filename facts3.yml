@@ -1,0 +1,8 @@
+---
+- name: fact dump
+  hosts: node1
+  tasks:
+     - name: prints various ansible facts
+       ansible.builtin.debug:
+          msg: >-
+            The defaults IPV4 address of {{ ansible_facts['fqdn'] }} is {{ ansible_facts['default_ipv4']['address'] }}
