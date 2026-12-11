@@ -1,0 +1,12 @@
+---
+- name: display specific ansible_facts
+  hosts: node1
+  become: true
+  tasks:
+     - name: display specific facts
+       ansible.builtin.debug:
+            msg: >-
+              Host '{{ ansible_facts["fqdn"] }}' with python
+              Version '{{ ansible_facts["python_version"] }}'
+              Has '{{ ansible_facts["processor_count"] }}'
+              processors and '{{ ansible_facts["memtotal_mb"] }}'MiB of total system memory
